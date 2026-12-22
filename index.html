@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Cloud of Witnesses — Church History Cards</title>
+<script>window.__errlog=[];window.addEventListener('error',function(e){window.__errlog.push(e.message||String(e))});</script>
+<style>
+:root{
+  --bg: oklch(0.17 0.012 65);
+  --bg-raise: oklch(0.22 0.015 65);
+  --ink: oklch(0.94 0.012 90);
+  --muted: oklch(0.70 0.02 85);
+  --card: oklch(0.92 0.03 88);
+  --card-dark: oklch(0.86 0.035 85);
+  --card-edge: oklch(0.78 0.05 75);
+  --card-ink: oklch(0.28 0.03 60);
+  --card-muted: oklch(0.45 0.03 65);
+  --line: oklch(0.32 0.02 70);
+  --gold: oklch(0.80 0.13 85);
+  --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono: ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --era-early: oklch(0.72 0.13 78);
+  --era-medieval: oklch(0.60 0.10 150);
+  --era-reformation: oklch(0.58 0.17 30);
+  --era-modern: oklch(0.64 0.09 235);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scrollbar-color:var(--line) var(--bg)}
+body{
+  margin:0;
+  font-family:var(--serif);
+  background:
+    radial-gradient(1100px 500px at 75% -8%, oklch(0.23 0.025 70), transparent 70%),
+    var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+}
+body.noscroll{overflow:hidden}
+::selection{background:color-mix(in oklab,var(--gold) 35%,transparent)}
+
+.era-early{--c:var(--era-early)}
+.era-medieval{--c:var(--era-medieval)}
+.era-reformation{--c:var(--era-reformation)}
+.era-modern{--c:var(--era-modern)}
+
+/* ---------- masthead ---------- */
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header.masthead{border-bottom:1px solid var(--line);padding-top:28px;padding-bottom:16px}
+.masthead-row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.brand h1{
+  margin:0;font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:.01em;line-height:1.05;
+}
+.brand h1 .mark{color:var(--gold);font-weight:700;margin-right:.18em}
+.brand .tagline{margin:6px 0 0;color:var(--muted);font-size:14px;font-style:italic}
+.mast-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.progress{min-width:170px}
+.progress .p-label{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.progress .p-label b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:99px;background:var(--bg-raise);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .4s ease}
+button{
+  font-family:var(--serif);cursor:pointer;border-radius:8px;font-size:14px;
+}
+.btn-gold{
+  background:var(--gold);color:oklch(0.22 0.05 75);border:1px solid color-mix(in oklab,var(--gold) 70%,black);
+  padding:9px 16px;font-weight:600;letter-spacing:.02em;
+  transition:transform .12s ease,filter .12s ease;
+}
+.btn-gold:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn-gold:active{transform:translateY(0)}
+button:focus-visible,.mini:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+#search{
+  flex:1 1 220px;max-width:380px;min-width:0;
+  background:var(--bg-raise);border:1px solid var(--line);color:var(--ink);
+  border-radius:8px;padding:9px 12px;font-family:var(--serif);font-size:14px;
+}
+#search::placeholder{color:oklch(0.55 0.02 80)}
+#search:focus-visible{outline:2px solid var(--gold);outline-offset:0;border-color:transparent}
+#sort{
+  background:var(--bg-raise);border:1px solid var(--line);color:var(--ink);
+  border-radius:8px;padding:8px 10px;font-family:var(--serif);font-size:14px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  background:transparent;border:1px solid var(--line);color:var(--muted);
+  padding:6px 13px;border-radius:999px;font-size:13px;transition:border-color .12s,color .12s,background .12s;
+}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--gold))}
+.chip .count{font-family:var(--mono);font-size:11px;color:oklch(0.60 0.02 80);font-variant-numeric:tabular-nums}
+.chip:hover{border-color:color-mix(in oklab,var(--gold) 45%,var(--line));color:var(--ink)}
+.chip.active{background:var(--bg-raise);border-color:var(--c,var(--gold));color:var(--ink)}
+
+/* ---------- grid ---------- */
+main{padding-top:22px;padding-bottom:28px}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,228px),1fr));gap:18px;
+}
+.mini{
+  background:var(--card);color:var(--card-ink);border-radius:12px;
+  border:1px solid var(--card-edge);
+  box-shadow:0 2px 6px oklch(0 0 0/.25), inset 0 0 0 1px oklch(0.98 0.01 90/.35);
+  padding-bottom:12px;cursor:pointer;
+  transition:transform .14s ease,box-shadow .14s ease;
+}
+.mini:hover{transform:translateY(-3px);box-shadow:0 10px 24px oklch(0 0 0/.45), inset 0 0 0 1px oklch(0.98 0.01 90/.35)}
+.mini-art{
+  position:relative;margin:10px 10px 0;height:106px;border-radius:8px;
+  background:
+    radial-gradient(120% 140% at 20% 0%, color-mix(in oklab,var(--c) 16%,var(--card)), var(--card-dark));
+  border:1px solid color-mix(in oklab,var(--c) 30%,var(--card-edge));
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.mini-art::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(45deg,transparent 0 9px, oklch(0.5 0.03 70/.05) 9px 10px);
+}
+.glyph{
+  font-family:var(--serif);font-weight:700;line-height:1;
+  color:color-mix(in oklab,var(--c) 62%, oklch(0.34 0.05 55));
+  text-shadow:0 1px 0 oklch(0.98 0.02 90/.5);
+  font-size:52px;letter-spacing:.02em;
+}
+.date-chip{
+  position:absolute;top:7px;right:7px;font-family:var(--mono);font-size:10px;
+  background:var(--card);border:1px solid var(--card-edge);border-radius:99px;
+  padding:2px 8px;color:var(--card-muted);font-variant-numeric:tabular-nums;
+}
+.gem{position:absolute;bottom:7px;right:7px;width:12px;height:12px;border-radius:50%;border:1.5px solid oklch(0.35 0.04 65);background:oklch(0.75 0.01 90)}
+.gem.rare{background:var(--gold)}
+.gem.mythic{background:radial-gradient(circle at 35% 30%, oklch(0.85 0.16 55), oklch(0.62 0.19 40));border-color:oklch(0.45 0.10 40)}
+.owned-mark{
+  position:absolute;top:7px;left:7px;width:18px;height:18px;border-radius:50%;
+  background:var(--gold);color:oklch(0.25 0.06 70);font-size:12px;line-height:18px;text-align:center;font-weight:700;
+}
+.mini-name{margin:10px 12px 0;font-size:15.5px;font-weight:700;line-height:1.2}
+.mini-type{margin:5px 12px 0;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:color-mix(in oklab,var(--c) 62%,var(--card-muted))}
+.mini-blurb{margin:7px 12px 0;font-size:12.5px;line-height:1.45;color:var(--card-muted)}
+
+.empty{
+  text-align:center;color:var(--muted);padding:60px 20px;font-size:15px;
+}
+.empty .btn-ghost{
+  margin-top:12px;background:transparent;border:1px solid var(--line);color:var(--ink);
+  padding:8px 16px;
+}
+.empty .btn-ghost:hover{border-color:var(--gold)}
+
+/* ---------- footer ---------- */
+footer.site{
+  border-top:1px solid var(--line);padding:18px 0 26px;color:var(--muted);font-size:12.5px;
+  display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;
+}
+kbd{
+  font-family:var(--mono);font-size:11px;background:var(--bg-raise);
+  border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--ink);
+}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:50;background:oklch(0.12 0.01 60/.78);display:grid;place-items:center;padding:16px}
+.modal-inner{display:flex;align-items:center;gap:14px}
+.nav-btn{
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:var(--bg-raise);color:var(--ink);font-size:22px;line-height:1;
+  transition:border-color .12s,transform .12s;
+}
+.nav-btn:hover{border-color:var(--gold);transform:scale(1.06)}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px;--scale:1}
+.scene{
+  width:342px;height:560px;perspective:1300px;cursor:pointer;
+  transform:scale(var(--scale));transform-origin:50% 50%;
+}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s ease}
+.flip-inner.flipped{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;
+  background:var(--card);color:var(--card-ink);border-radius:14px;
+  border:1px solid var(--card-edge);
+  box-shadow:0 26px 60px oklch(0 0 0/.55), inset 0 0 0 3px color-mix(in oklab,var(--c) 28%,transparent);
+}
+.face.back{transform:rotateY(180deg)}
+.rarity-mythic .face{
+  border-color:oklch(0.62 0.09 75);
+  background:linear-gradient(160deg, oklch(0.94 0.045 92), var(--card) 45%);
+}
+.fc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 16px 10px}
+.fc-head h2{margin:0;font-size:20px;font-weight:700;line-height:1.12}
+.fc-date{
+  font-family:var(--mono);font-size:11px;white-space:nowrap;color:var(--card-muted);
+  border:1px solid color-mix(in oklab,var(--c) 35%,var(--card-edge));border-radius:99px;padding:3px 9px;
+  font-variant-numeric:tabular-nums;
+}
+.fc-art{
+  position:relative;height:148px;margin:0 14px;border-radius:9px;overflow:hidden;
+  background:radial-gradient(130% 150% at 18% 0%, color-mix(in oklab,var(--c) 18%,var(--card)), var(--card-dark));
+  border:1px solid color-mix(in oklab,var(--c) 32%,var(--card-edge));
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.fc-art::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(45deg,transparent 0 9px, oklch(0.5 0.03 70/.05) 9px 10px);
+}
+.fc-art .glyph{font-size:74px}
+.fc-place{
+  position:absolute;bottom:8px;left:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--card-muted);
+}
+.fc-type{
+  margin:10px 16px 0;padding-bottom:7px;border-bottom:1px solid var(--card-edge);
+  font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in oklab,var(--c) 58%,var(--card-muted));
+}
+.fc-body{
+  flex:1;overflow:auto;padding:10px 16px 16px;font-size:13.5px;line-height:1.55;
+  scrollbar-width:thin;scrollbar-color:var(--card-edge) transparent;
+}
+.fc-body::-webkit-scrollbar{width:6px}
+.fc-body::-webkit-scrollbar-thumb{background:var(--card-edge);border-radius:99px}
+.fc-body::-webkit-scrollbar-track{background:transparent}
+.fc-body h4{
+  margin:2px 0 6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:color-mix(in oklab,var(--c) 62%,var(--card-muted));font-weight:700;
+}
+.fc-body p{margin:0 0 8px}
+blockquote{
+  margin:10px 0 0;padding:8px 0 8px 12px;border-left:2px solid color-mix(in oklab,var(--c) 55%,transparent);
+  font-style:italic;font-size:14px;color:oklch(0.32 0.04 60);
+}
+blockquote cite{display:block;margin-top:5px;font-style:normal;font-size:11.5px;color:var(--card-muted);letter-spacing:.04em}
+.fc-foot{
+  display:flex;justify-content:space-between;gap:8px;align-items:center;
+  margin:0 14px;padding:9px 2px;border-top:1px solid var(--card-edge);
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--card-muted);
+}
+.fc-foot .set{color:color-mix(in oklab,var(--gold) 75%,oklch(0.4 0.05 60));letter-spacing:.06em}
+.fc-rarity::before{content:"●";font-size:8px;vertical-align:1px;margin-right:5px}
+.fc-rarity.uncommon{color:oklch(0.58 0.02 85)}
+.fc-rarity.rare{color:oklch(0.55 0.09 80)}
+.fc-rarity.mythic{color:oklch(0.55 0.15 45)}
+.hint{color:var(--muted);font-size:12px;margin:0;text-align:center}
+
+@media (max-width:640px){
+  .modal-inner{flex-direction:column}
+  .nav-btn{order:2}
+  .modal{overflow:auto}
+}
+@media (prefers-reduced-motion: reduce){
+  .flip-inner{transition:none}
+  .mini,.btn-gold,.nav-btn{transition:none}
+  .mini:hover,.btn-gold:hover,.nav-btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead wrap">
+  <div class="masthead-row">
+    <div class="brand">
+      <h1><span class="mark">†</span>Cloud of Witnesses</h1>
+      <p class="tagline">A church history collection — eighteen hinge moments, Pentecost to Vatican II.</p>
+    </div>
+    <div class="mast-right">
+      <div class="progress">
+        <div class="p-label">Collection <b><span id="coll-n">0</span> / <span id="coll-total">18</span></b></div>
+        <div class="bar"><i id="prog-fill"></i></div>
+      </div>
+      <button class="btn-gold" id="draw-btn" type="button">Draw a card</button>
+    </div>
+  </div>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search names, places, events…" aria-label="Search cards">
+    <select id="sort" aria-label="Sort cards">
+      <option value="date-asc">Date — oldest first</option>
+      <option value="date-desc">Date — newest first</option>
+      <option value="name">Name — A to Z</option>
+      <option value="rarity">Rarity — mythic first</option>
+    </select>
+  </div>
+  <div class="chips" id="era-chips" role="tablist" aria-label="Filter by era"></div>
+</header>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <p>No cards match your search.</p>
+    <button class="btn-ghost" id="clear-btn" type="button">Clear search</button>
+  </div>
+</main>
+
+<footer class="site wrap">
+  <span>Set I · 18 cards · drafted with a concordance and affection</span>
+  <span>Click a card to open it · click it again to flip · <kbd>←</kbd><kbd>→</kbd> to browse</span>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-inner">
+    <button class="nav-btn" id="prev" type="button" aria-label="Previous card">‹</button>
+    <div class="stage">
+      <div class="scene era-early" id="scene">
+        <div class="flip-inner" id="flip-inner">
+          <div class="face front" id="face-front"></div>
+          <div class="face back" id="face-back"></div>
+        </div>
+      </div>
+      <p class="hint">Click the card to flip it · <kbd>←</kbd><kbd>→</kbd> browse · <kbd>Esc</kbd> close</p>
+    </div>
+    <button class="nav-btn" id="next" type="button" aria-label="Next card">›</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+const ERAS = [
+  {id:'early',      label:'Early Church',   years:'AD 30–500'},
+  {id:'medieval',   label:'Middle Ages',    years:'500–1500'},
+  {id:'reformation',label:'Reformation',     years:'1500–1750'},
+  {id:'modern',     label:'Modern & Global',years:'1750–today'}
+];
+
+const RARITIES = {
+  uncommon:{rank:1, label:'Uncommon'},
+  rare:    {rank:2, label:'Rare'},
+  mythic:  {rank:3, label:'Mythic'}
+};
+
+const DECK = [
+  {
+    id:'pentecost', name:'Pentecost', glyph:'30', dateChip:'AD 30', sortYear:30,
+    era:'early', rarity:'mythic', type:'Historic Event — The Church Is Born', place:'Jerusalem',
+    blurb:'Wind, fire, and a sermon: the church begins its public life with three thousand baptisms.',
+    chronicle:'Fifty days after Passover, the Spirit descends on the disciples in Jerusalem — a rushing wind, tongues of flame, and a crowd hearing Galileans in their own languages. Peter preaches his first sermon; about three thousand are baptized before the day is out.',
+    legacy:'The church\u2019s birthday, and the pattern of every revival since: a roomful of frightened people becomes a public movement by lunchtime.',
+    quote:{text:'Suddenly there came from heaven a sound like a mighty rushing wind.', attr:'Acts 2:2'}
+  },
+  {
+    id:'perpetua', name:'Perpetua & Felicity', glyph:'P', dateChip:'AD 203', sortYear:203,
+    era:'early', rarity:'rare', type:'Historic Figure — Martyr & Diarist', place:'Carthage',
+    blurb:'A young mother\u2019s prison diary becomes the age\u2019s most unforgettable witness.',
+    chronicle:'A young noblewoman of Carthage is arrested for her faith along with her enslaved companion Felicity — both new mothers. Perpetua keeps a prison diary, the earliest surviving writing known to be by a Christian woman, right up to the arena.',
+    legacy:'Her account was read aloud in churches for centuries, and the two women are named in the liturgy to this day — a diary that outlasted an empire.',
+    quote:{text:'I am a Christian.', attr:'Perpetua, before the procurator'}
+  },
+  {
+    id:'milan', name:'The Edict of Milan', glyph:'313', dateChip:'AD 313', sortYear:313,
+    era:'early', rarity:'rare', type:'Historic Event — Imperial Decree', place:'Milan',
+    blurb:'Rome stops hunting the church — and everything changes.',
+    chronicle:'Constantine and Licinius proclaim religious toleration across the Roman Empire: the persecutions end, confiscated churches are returned, and clergy gain legal standing. Christianity passes, in one stroke, from hunted sect to protected faith.',
+    legacy:'The church steps out of the catacombs — and begins learning, for good and ill, what it means to hold power instead of facing lions.',
+    quote:{text:'\u2026full authority to observe whatever religion each wishes.', attr:'Edict of Milan'}
+  },
+  {
+    id:'nicaea', name:'The Council of Nicaea', glyph:'325', dateChip:'AD 325', sortYear:325,
+    era:'early', rarity:'mythic', type:'Historic Event — Ecumenical Council', place:'Nicaea, Bithynia',
+    blurb:'Three hundred scarred bishops settle the question: who is Christ?',
+    chronicle:'Around three hundred bishops gather — many still carrying the marks of persecution — to judge whether the Son is truly God or the highest of creatures. They settle on a word barely found in Scripture, homoousios: of the same essence as the Father.',
+    legacy:'The Creed Christians still sing, the template for every church council since, and proof that a committee can occasionally produce something eternal.',
+    quote:{text:'Light from Light, true God from true God.', attr:'the Creed of Nicaea'}
+  },
+  {
+    id:'athanasius', name:'Athanasius of Alexandria', glyph:'A', dateChip:'c. 296–373', sortYear:328,
+    era:'early', rarity:'rare', type:'Historic Figure — Bishop & Exile', place:'Alexandria',
+    blurb:'Five exiles, one stubborn word: homoousios.',
+    chronicle:'A young deacon at Nicaea, later bishop of Alexandria, Athanasius spends much of his career exiled for refusing to soften the council\u2019s word. Emperors come and go; he refuses five times to give it up. In a spare moment, his 367 letter lists the same 27 New Testament books we use today.',
+    legacy:'His stubbornness became the job description of orthodox dissent — and that letter is our earliest list of the New Testament canon.',
+    quote:{text:'Athanasius contra mundum.', attr:'the rallying cry — “against the world”'}
+  },
+  {
+    id:'augustine', name:'Augustine of Hippo', glyph:'A', dateChip:'354–430', sortYear:400,
+    era:'early', rarity:'mythic', type:'Historic Figure — Bishop & Theologian', place:'Hippo Regius, North Africa',
+    blurb:'A restless rhetorician becomes the West\u2019s most influential mind.',
+    chronicle:'A brilliant, ambitious, conflicted professor of rhetoric — centuries of philosophy and a patient mother behind him — is baptized in Milan at thirty-two and soon finds himself bishop of a North African port town. There he writes Confessions, the first spiritual autobiography, and City of God, a history of everything.',
+    legacy:'Grace, will, time, desire: almost every Western conversation about them since has been a footnote to Augustine. He dies in 430, while the Vandals besiege his own city.',
+    quote:{text:'Thou hast made us for thyself, and our heart is restless until it rests in thee.', attr:'Confessions I.1'}
+  },
+  {
+    id:'anthony', name:'Anthony the Great', glyph:'A', dateChip:'c. 251–356', sortYear:285,
+    era:'early', rarity:'uncommon', type:'Historic Figure — Father of Monks', place:'The Egyptian Desert',
+    blurb:'One man walks into the desert; monasticism follows.',
+    chronicle:'A prosperous farmer hears a Gospel reading, sells everything, and walks into the Egyptian desert. Hermits multiply around him; he lives to 105 and becomes the prototype of the monk. Athanasius\u2019s biography of him spreads across two empires.',
+    legacy:'Half the church\u2019s spiritual vocabulary — cell, vigil, abbot, novice — traces back to this man\u2019s change of address.',
+    quote:{text:'I saw the snares of the enemy spread over all the earth. \u201cHumility,\u201d said I, is the way to pass through them.', attr:'a saying of the desert fathers'}
+  },
+  {
+    id:'benedict', name:'The Rule of St. Benedict', glyph:'B', dateChip:'c. 530', sortYear:530,
+    era:'medieval', rarity:'rare', type:'Historic Text — Monastic Rule', place:'Monte Cassino',
+    blurb:'A short rule for prayer and work runs Europe for a thousand years.',
+    chronicle:'A short, practical constitution for communal life: hours of prayer woven through ordinary work, moderation in all things, a twelve-step ladder of humility, and an abbot who must listen to the youngest monk. Ora et labora — pray and work.',
+    legacy:'For the next millennium, Western Europe runs on Benedictine schedules, and the monasteries keep the books — and the farming, brewing, and hospitals — alive.',
+    quote:{text:'Listen, my son, and incline the ear of your heart.', attr:'Rule of St. Benedict, Prologue'}
+  },
+  {
+    id:'schism', name:'The Great Schism', glyph:'1054', dateChip:'1054', sortYear:1054,
+    era:'medieval', rarity:'mythic', type:'Historic Event — Division of the Churches', place:'Constantinople & Rome',
+    blurb:'East and West excommunicate each other in one bad afternoon.',
+    chronicle:'After centuries of slow drift — language, culture, filioque, authority — papal envoys and the Patriarch of Constantinople excommunicate each other in 1054, one side leaving its bull on the altar of Hagia Sophia.',
+    legacy:'Christianity\u2019s two halves develop as sister churches — Orthodoxy and Catholicism — and the anathemas are not lifted until 1965, when a pope and a patriarch regretted them together.',
+    quote:{text:'These sad events are regretted… and removed from memory.', attr:'Paul VI & Athenagoras, 1965 (paraphrase)'}
+  },
+  {
+    id:'hildegard', name:'Hildegard of Bingen', glyph:'H', dateChip:'1098–1179', sortYear:1150,
+    era:'medieval', rarity:'rare', type:'Historic Figure — Abbess & Polymath', place:'Bingen, on the Rhine',
+    blurb:'Abbess, composer, scientist — the Middle Ages\u2019 Renaissance woman.',
+    chronicle:'An abbess on the Rhine who corresponded with popes and emperors, composed a body of luminous music still performed today, wrote visionary theology and a book of medicine and natural science, and went on four preaching tours.',
+    legacy:'Proof of how much the Middle Ages had room for, and how easily we forget it. She was declared a Doctor of the Church in 2012.',
+    quote:{text:'I am a feather on the breath of God.', attr:'Hildegard of Bingen'}
+  },
+  {
+    id:'aquinas', name:'Thomas Aquinas', glyph:'T', dateChip:'1225–1274', sortYear:1270,
+    era:'medieval', rarity:'mythic', type:'Historic Figure — Friar & Theologian', place:'Naples · Paris',
+    blurb:'Faith and reason shake hands in the Summa Theologiae.',
+    chronicle:'The silent, oversized student his classmates call “the dumb ox” becomes the giant of the Dominican order. His Summa Theologiae arranges all theology into tidy questions — objections, then answers, then replies — while he incorporates Aristotle into Christian thought.',
+    legacy:'In December 1273, after a mystical experience, he sets down his pen and calls the whole Summa straw. He dies three months later; philosophy and theology still argue in his grammar.',
+    quote:{text:'All that I have written seems like straw to me.', attr:'Thomas Aquinas, December 1273'}
+  },
+  {
+    id:'gutenberg', name:'The Gutenberg Press', glyph:'1455', dateChip:'c. 1450', sortYear:1455,
+    era:'medieval', rarity:'rare', type:'Historic Artifact — The Printing Press', place:'Mainz',
+    blurb:'Movable type meets Scripture; nothing is ever local again.',
+    chronicle:'Goldsmith turned printer, Johannes Gutenberg perfects movable type in Mainz and prints the 42-line Latin Bible — the first major book produced in Europe with mechanical type.',
+    legacy:'Within fifty years, millions of printed books. Without him, a certain monk\u2019s ninety-five academic arguments would have stayed a faculty quarrel in a small German town.',
+    quote:{text:'Let us break the seal which binds these holy things… that the multitude of souls may hear the truth.', attr:'attributed to Johannes Gutenberg'}
+  },
+  {
+    id:'theses', name:'The Ninety-Five Theses', glyph:'XCV', dateChip:'1517', sortYear:1517,
+    era:'reformation', rarity:'mythic', type:'Historic Event — The Reformation', place:'Wittenberg',
+    blurb:'A faculty dispute about indulgences becomes the Reformation.',
+    chronicle:'An Augustinian friar posts academic theses against the sale of indulgences — in Latin, for fellow scholars. Printers translate them, press them, and scatter them across Germany within weeks. The Reformation has begun, and it goes viral in the first modern sense of the word.',
+    legacy:'Scripture in the language of the people, hymns sung by everyone, and the modern meaning of “protest” — one of history\u2019s most consequential bulletin-board posts.',
+    quote:{text:'Here I stand; I can do no other.', attr:'Luther at Worms, 1521'}
+  },
+  {
+    id:'tyndale', name:'Tyndale\u2019s New Testament', glyph:'T', dateChip:'1525', sortYear:1526,
+    era:'reformation', rarity:'rare', type:'Historic Text — Forbidden Translation', place:'Antwerp · Vilvoorde',
+    blurb:'The English New Testament, smuggled home in bales of cloth.',
+    chronicle:'An Oxford scholar, hunted across Europe, sees his English New Testament printed in 1525 and smuggled into Britain in bales of cloth. Betrayed near Antwerp, he is strangled and burned at the stake in 1536.',
+    legacy:'Some eighty percent of the King James New Testament is his wording; “let there be light,” “the powers that be,” and a hundred other phrases on English lips began as his contraband.',
+    quote:{text:'Lord, open the King of England\u2019s eyes!', attr:'William Tyndale, at the stake (traditional)'}
+  },
+  {
+    id:'aldersgate', name:'Wesley\u2019s Aldersgate', glyph:'1738', dateChip:'1738', sortYear:1738,
+    era:'reformation', rarity:'rare', type:'Historic Event — A Heart Strangely Warmed', place:'London',
+    blurb:'A heart “strangely warmed” sets Methodism alight.',
+    chronicle:'A failed missionary, back from Georgia and spiritually discouraged, sits in a chapel on Aldersgate Street while someone reads Luther\u2019s preface to Romans. He feels his heart “strangely warmed” with an assurance of God\u2019s love — and John Wesley never looks back.',
+    legacy:'Field preaching to miners and crowds of thousands, hymns on everyone\u2019s lips, and a movement that crosses the Atlantic — Methodism becomes a global family of churches.',
+    quote:{text:'I felt my heart strangely warmed.', attr:'John Wesley\u2019s journal, 24 May 1738'}
+  },
+  {
+    id:'carey', name:'William Carey at Serampore', glyph:'C', dateChip:'1792', sortYear:1792,
+    era:'modern', rarity:'rare', type:'Historic Figure — Cobbler & Missionary', place:'Serampore, India',
+    blurb:'A shoemaker\u2019s pamphlet launches the modern missions era.',
+    chronicle:'A self-taught cobbler maps out the modern missions movement with a thin pamphlet, An Enquiry, and a two-word sermon motto. In India he translates the Bible into Bengali and several other languages, prints them himself, and founds a college at Serampore.',
+    legacy:'A shoe bench, a printing press, and the beginning of an era: Bible societies, mission boards, and eventually the global spread of Christianity\u2019s modern face.',
+    quote:{text:'Expect great things from God; attempt great things for God.', attr:'William Carey, 1792'}
+  },
+  {
+    id:'azusa', name:'The Azusa Street Revival', glyph:'1906', dateChip:'1906', sortYear:1906,
+    era:'modern', rarity:'uncommon', type:'Historic Event — Revival', place:'Los Angeles',
+    blurb:'A stable on Azusa Street becomes Pentecostalism\u2019s cradle.',
+    chronicle:'A prayer meeting led by William Seymour, a Black preacher in a rented stable on Azusa Street, runs for three years of nightly meetings. Reports of revival draw the curious and the skeptical from around the world.',
+    legacy:'From a stable in Los Angeles to some six hundred million people: Pentecostalism becomes the fastest-growing branch of Christianity, with no single founder and no headquarters.',
+    quote:{text:'The color line was washed away in the blood.', attr:'Frank Bartleman, eyewitness'}
+  },
+  {
+    id:'vatican2', name:'The Second Vatican Council', glyph:'II', dateChip:'1962–65', sortYear:1965,
+    era:'modern', rarity:'uncommon', type:'Historic Event — Ecumenical Council', place:'St. Peter\u2019s, Rome',
+    blurb:'The Catholic Church opens the windows for the modern world.',
+    chronicle:'Pope John XXIII convenes the Catholic Church\u2019s twenty-first council: Mass in local languages, a charter on religious liberty, Scripture put into every Catholic\u2019s hands, and the church re-described as “the People of God.” Three years, sixteen documents.',
+    legacy:'The twentieth century\u2019s biggest course correction in Christianity\u2019s largest church — Catholics, Protestants, and Orthodox still live and negotiate inside the world it made.',
+    quote:{text:'We must open the windows of the Church.', attr:'attributed to Pope John XXIII'}
+  }
+];
+
+/* ---------- state ---------- */
+const $ = s => document.querySelector(s);
+const state = { era:'all', q:'', sort:'date-asc' };
+let discovered = new Set();
+try { discovered = new Set(JSON.parse(localStorage.getItem('cow.discovered') || '[]')); } catch(e) {}
+const save = () => { try { localStorage.setItem('cow.discovered', JSON.stringify([...discovered])); } catch(e) {} };
+
+const cardOf = id => DECK.find(c => c.id === id);
+const eraOf  = id => ERAS.find(e => e.id === id);
+
+function visible() {
+  const q = state.q.trim().toLowerCase();
+  const list = DECK.filter(c =>
+    (state.era === 'all' || c.era === state.era) &&
+    (!q || [c.name, c.type, c.place, c.blurb, c.chronicle].join(' ').toLowerCase().includes(q))
+  );
+  const sorters = {
+    'date-asc':  (a,b) => a.sortYear - b.sortYear,
+    'date-desc': (a,b) => b.sortYear - a.sortYear,
+    'name':      (a,b) => a.name.localeCompare(b.name),
+    'rarity':    (a,b) => RARITIES[b.rarity].rank - RARITIES[a.rarity].rank || a.sortYear - b.sortYear
+  };
+  return list.sort(sorters[state.sort]);
+}
+
+/* ---------- grid ---------- */
+function miniCard(c) {
+  return `
+  <article class="mini era-${c.era} ${c.rarity} ${discovered.has(c.id) ? 'owned' : ''}" data-id="${c.id}"
+           tabindex="0" role="button" aria-label="${c.name}">
+    <div class="mini-art">
+      <span class="glyph">${c.glyph}</span>
+      <span class="date-chip">${c.dateChip}</span>
+      <span class="gem ${c.rarity}" title="${RARITIES[c.rarity].label}"></span>
+      ${discovered.has(c.id) ? '<span class="owned-mark" title="In your collection">†</span>' : ''}
+    </div>
+    <h3 class="mini-name">${c.name}</h3>
+    <p class="mini-type">${c.type}</p>
+    <p class="mini-blurb">${c.blurb}</p>
+  </article>`;
+}
+
+function render() {
+  const list = visible();
+  $('#grid').innerHTML = list.map(miniCard).join('');
+  $('#empty').hidden = list.length > 0;
+}
+
+function updateProgress() {
+  $('#coll-n').textContent = discovered.size;
+  $('#coll-total').textContent = DECK.length;
+  $('#prog-fill').style.width = (100 * discovered.size / DECK.length) + '%';
+}
+
+/* ---------- era chips ---------- */
+function buildChips() {
+  const defs = [{id:'all', label:'All Eras'}].concat(ERAS);
+  const wrap = $('#era-chips');
+  defs.forEach(d => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (d.id === 'all' ? ' active' : '');
+    b.dataset.era = d.id;
+    const count = d.id === 'all' ? DECK.length : DECK.filter(c => c.era === d.id).length;
+    b.innerHTML = (d.id !== 'all' ? `<span class="dot era-${d.id}"></span>` : '') +
+                  `${d.label} <span class="count">${count}</span>`;
+    b.addEventListener('click', () => {
+      state.era = d.id;
+      wrap.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x.dataset.era === d.id));
+      render();
+    });
+    wrap.appendChild(b);
+  });
+}
+
+/* ---------- modal ---------- */
+const modal = $('#modal'), scene = $('#scene'), inner = $('#flip-inner');
+let currentId = null, flipped = false;
+
+function fitModal() {
+  const stage = document.querySelector('.stage');
+  const s = Math.min(1, (window.innerHeight - 140) / 560, (window.innerWidth - 110) / 342);
+  stage.style.setProperty('--scale', String(Math.max(0.5, s)));
+}
+window.addEventListener('resize', fitModal);
+
+function faceCard(c, back) {
+  const era = eraOf(c.era);
+  const label = back ? 'Legacy — Why It Matters' : c.type;
+  const body = back
+    ? `<p>${c.legacy}</p>` +
+      (c.quote ? `<blockquote>${c.quote.text}<cite>— ${c.quote.attr}</cite></blockquote>` : '')
+    : `<h4>Chronicle</h4><p>${c.chronicle}</p>`;
+  return `
+    <div class="fc-head"><h2>${c.name}</h2><span class="fc-date">${c.dateChip}</span></div>
+    <div class="fc-art"><span class="glyph">${c.glyph}</span><span class="fc-place">${c.place}</span></div>
+    <p class="fc-type">${label}</p>
+    <div class="fc-body">${body}</div>
+    <div class="fc-foot">
+      <span>${era.label}</span><span class="set">† Set I</span>
+      <span class="fc-rarity ${c.rarity}">${RARITIES[c.rarity].label}</span>
+    </div>`;
+}
+
+function openModal(id) {
+  const c = cardOf(id);
+  if (!c) return;
+  currentId = id; flipped = false;
+  inner.classList.remove('flipped');
+  scene.className = 'scene era-' + c.era + ' rarity-' + c.rarity;
+  $('#face-front').innerHTML = faceCard(c, false);
+  $('#face-back').innerHTML  = faceCard(c, true);
+  modal.hidden = false;
+  document.body.classList.add('noscroll');
+  fitModal();
+  if (!discovered.has(id)) { discovered.add(id); save(); updateProgress(); render(); }
+}
+
+function closeModal() {
+  modal.hidden = true;
+  document.body.classList.remove('noscroll');
+  currentId = null;
+}
+
+function toggleFlip() {
+  flipped = !flipped;
+  inner.classList.toggle('flipped', flipped);
+}
+
+function nav(dir) {
+  const list = visible();
+  if (!list.length || !currentId) return;
+  const i = list.findIndex(c => c.id === currentId);
+  openModal(list[(i + dir + list.length) % list.length].id);
+}
+
+/* ---------- events ---------- */
+$('#grid').addEventListener('click', e => {
+  const a = e.target.closest('.mini');
+  if (a) openModal(a.dataset.id);
+});
+$('#grid').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    const a = e.target.closest('.mini');
+    if (a) { e.preventDefault(); openModal(a.dataset.id); }
+  }
+});
+
+scene.addEventListener('click', toggleFlip);
+$('#prev').addEventListener('click', () => nav(-1));
+$('#next').addEventListener('click', () => nav(1));
+$('#draw-btn').addEventListener('click', () => {
+  openModal(DECK[Math.floor(Math.random() * DECK.length)].id);
+});
+
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+document.addEventListener('keydown', e => {
+  if (modal.hidden) return;
+  if (e.key === 'Escape') closeModal();
+  else if (e.key === 'ArrowRight') nav(1);
+  else if (e.key === 'ArrowLeft')  nav(-1);
+  else if (e.key === 'f' || e.key === 'F' || e.key === ' ') { e.preventDefault(); toggleFlip(); }
+});
+
+$('#search').addEventListener('input', e => { state.q = e.target.value; render(); });
+$('#sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
+$('#clear-btn').addEventListener('click', () => { state.q = ''; $('#search').value = ''; render(); });
+
+/* ---------- init ---------- */
+buildChips();
+render();
+updateProgress();
+</script>
+</body>
+</html>

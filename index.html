@@ -127,6 +127,9 @@ main{padding-top:22px;padding-bottom:28px}
   text-shadow:0 1px 0 oklch(0.98 0.02 90/.5);
   font-size:52px;letter-spacing:.02em;
 }
+.mini-art img,.fc-art img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
 .date-chip{
   position:absolute;top:7px;right:7px;font-family:var(--mono);font-size:10px;
   background:var(--card);border:1px solid var(--card-edge);border-radius:99px;
@@ -157,6 +160,11 @@ footer.site{
   border-top:1px solid var(--line);padding:18px 0 26px;color:var(--muted);font-size:12.5px;
   display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;
 }
+footer.site details{width:100%;order:3}
+footer.site summary{cursor:pointer;list-style-position:inside}
+footer.site summary:hover{color:var(--ink)}
+footer.site details ul{margin:8px 0 0 18px;padding:0;font-size:12px;line-height:1.7;color:var(--muted)}
+footer.site details li b{color:var(--ink);font-weight:600}
 kbd{
   font-family:var(--mono);font-size:11px;background:var(--bg-raise);
   border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--ink);
@@ -210,7 +218,7 @@ kbd{
 .fc-art .glyph{font-size:74px}
 .fc-place{
   position:absolute;bottom:8px;left:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--card-muted);
+  padding:2px 7px;border-radius:5px;background:oklch(0.25 0.03 60/.62);color:oklch(0.93 0.02 88);
 }
 .fc-type{
   margin:10px 16px 0;padding-bottom:7px;border-bottom:1px solid var(--card-edge);
@@ -296,6 +304,22 @@ blockquote cite{display:block;margin-top:5px;font-style:normal;font-size:11.5px;
 <footer class="site wrap">
   <span>Set I · 18 cards · drafted with a concordance and affection</span>
   <span>Click a card to open it · click it again to flip · <kbd>←</kbd><kbd>→</kbd> to browse</span>
+  <details>
+    <summary>Art credits</summary>
+    <ul>
+      <li><b>Perpetua &amp; Felicity</b> — “St. Perpetua” stained glass, Saint Aloysius Church, Carthagena, Ohio — CC BY-SA 3.0</li>
+      <li><b>Anthony the Great</b> — Giovanni Girolamo Savoldo, <i>Saint Anthony Abbot and St Paul the Hermit</i> (Gallerie dell’Accademia, Venice) — public domain</li>
+      <li><b>Athanasius</b> — “S. Athanasius,” engraved portrait frontispiece — CC0</li>
+      <li><b>Augustine</b> — Sandro Botticelli, <i>St. Augustine in His Study</i> — public domain</li>
+      <li><b>The Rule of St. Benedict</b> — “Saint Benedict,” gouache holy card, Wellcome Collection (V0031699) — CC BY 4.0</li>
+      <li><b>Hildegard of Bingen</b> — illumination from <i>Scivias</i> — public domain</li>
+      <li><b>Thomas Aquinas</b> — “St. Thomas Aquinas,” panel painting — public domain</li>
+      <li><b>Tyndale’s New Testament</b> — “William Tyndale,” engraving — public domain</li>
+      <li><b>Wesley’s Aldersgate</b> — “John Wesley,” oil portrait — public domain</li>
+      <li><b>William Carey</b> — after Robert Home, engraved by John Cochran, <i>The Rev. W. Carey and his Brahmin Pundit</i> (National Library of Wales) — public domain</li>
+      <li>All artwork via <a href="https://commons.wikimedia.org" style="color:var(--gold)">Wikimedia Commons</a>. Card portraits are cropped for display.</li>
+    </ul>
+  </details>
 </footer>
 
 <div class="modal" id="modal" hidden>
@@ -502,13 +526,28 @@ function visible() {
   return list.sort(sorters[state.sort]);
 }
 
+/* portraits sourced from Wikimedia Commons (see Art credits in the footer) */
+const ART = {
+  perpetua:  {pos:'50% 56%'},
+  anthony:   {pos:'40% 30%'},
+  athanasius:{pos:'50% 32%'},
+  augustine: {pos:'50% 50%'},
+  benedict:  {pos:'50% 32%'},
+  hildegard: {pos:'50% 30%'},
+  aquinas:   {pos:'50% 16%'},
+  tyndale:   {pos:'50% 25%'},
+  aldersgate:{pos:'50% 10%'},
+  carey:     {pos:'42% 18%'}
+};
+
 /* ---------- grid ---------- */
 function miniCard(c) {
   return `
   <article class="mini era-${c.era} ${c.rarity} ${discovered.has(c.id) ? 'owned' : ''}" data-id="${c.id}"
            tabindex="0" role="button" aria-label="${c.name}">
     <div class="mini-art">
-      <span class="glyph">${c.glyph}</span>
+      ${ART[c.id] ? `<img src="art/${c.id}.jpg" alt="" style="object-position:${ART[c.id].pos}">`
+                  : `<span class="glyph">${c.glyph}</span>`}
       <span class="date-chip">${c.dateChip}</span>
       <span class="gem ${c.rarity}" title="${RARITIES[c.rarity].label}"></span>
       ${discovered.has(c.id) ? '<span class="owned-mark" title="In your collection">†</span>' : ''}
@@ -572,7 +611,8 @@ function faceCard(c, back) {
     : `<h4>Chronicle</h4><p>${c.chronicle}</p>`;
   return `
     <div class="fc-head"><h2>${c.name}</h2><span class="fc-date">${c.dateChip}</span></div>
-    <div class="fc-art"><span class="glyph">${c.glyph}</span><span class="fc-place">${c.place}</span></div>
+    <div class="fc-art">${ART[c.id] ? `<img src="art/${c.id}.jpg" alt="" style="object-position:${ART[c.id].pos}">`
+                                     : `<span class="glyph">${c.glyph}</span>`}<span class="fc-place">${c.place}</span></div>
     <p class="fc-type">${label}</p>
     <div class="fc-body">${body}</div>
     <div class="fc-foot">

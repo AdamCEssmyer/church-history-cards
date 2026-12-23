@@ -38,5 +38,46 @@
   "aldersgate": {
     "file": "John Wesley.jpg",
     "license": "Public domain"
+  },
+  "pentecost": {
+    "src": "File:The_Pentecost_(The_Descent_of_the_Holy_Spirit)_MET_DP854927.jpg",
+    "license": "CC0",
+    "artist": "Cesare Nebbia"
+  },
+  "milan": {
+    "src": "File:Battle_of_the_Milvian_Bridge_by_Giulio_Romano,_1520-24.jpg",
+    "license": "Public domain",
+    "artist": "Giulio Romano"
+  },
+  "nicaea": {
+    "src": "File:The first Ecumenical Council - Google Art Project.jpg",
+    "license": "Public domain",
+    "artist": "Unknown"
+  },
+  "schism": {
+    "src": "File:Detail._Byzantine_Emperor_Justinian_I_holds_a_model_of_Hagia_Sophia_and_presents_it_to_the_Virgin_Mary_(not_shown)._Southwestern_entrance_mosaic,_Hagia_Sophia,_10th_century_CE._Istanbul,_Turkey.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Osama Shukir Muhammed Amin FRCP(Glasg)"
+  },
+  "gutenberg": {
+    "src": "File:Gutenberg_press.png",
+    "license": "CC0",
+    "artist": "International Printing Museum",
+    "note": "Gutenberg-style printing press, museum replica photo"
+  },
+  "theses": {
+    "src": "File:Luther at the Diet of Worms.jpg",
+    "license": "Public domain",
+    "artist": "Anton von Werner"
+  },
+  "azusa": {
+    "src": "File:William_Seymour_improved.jpg",
+    "license": "Public domain",
+    "artist": "Unknown authorUnknown author"
+  },
+  "vatican2": {
+    "src": "File:Second_Vatican_Council_by_Lothar_Wolleh_(005).jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Lothar Wolleh"
   }
 }

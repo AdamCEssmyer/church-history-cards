@@ -621,6 +621,9 @@ const ART = {
   jane:      {pos:'50% 50%'}
 };
 
+/* bump this whenever an art/<id>.jpg file changes, so browsers re-fetch it */
+const ART_VERSION = 2;
+
 /* foil: two random cards shimmer each visit */
 const FOILS = new Set();
 (function pickFoils(){
@@ -634,7 +637,7 @@ function miniCard(c) {
   <article class="mini era-${c.era} ${c.rarity} ${discovered.has(c.id) ? 'owned' : ''}${FOILS.has(c.id) ? ' foil' : ''}" data-id="${c.id}"
            tabindex="0" role="button" aria-label="${c.name}">
     <div class="mini-art">
-      ${ART[c.id] ? `<img src="art/${c.id}.jpg" alt="" style="object-position:${ART[c.id].pos}">`
+      ${ART[c.id] ? `<img src="art/${c.id}.jpg?v=${ART_VERSION}" alt="" style="object-position:${ART[c.id].pos}">`
                   : `<span class="glyph">${c.glyph}</span>`}
       <span class="date-chip">${c.dateChip}</span>
       <span class="gem ${c.rarity}" title="${RARITIES[c.rarity].label}"></span>
@@ -700,7 +703,7 @@ function faceCard(c, back) {
     : `<h4>Chronicle</h4><p>${c.chronicle}</p>`;
   return `
     <div class="fc-head"><h2>${c.name}</h2>${FOILS.has(c.id) ? '<span class="fc-foil">Foil</span>' : ''}<span class="fc-date">${c.dateChip}</span></div>
-    <div class="fc-art">${ART[c.id] ? `<img src="art/${c.id}.jpg" alt="" style="object-position:${ART[c.id].pos}">`
+    <div class="fc-art">${ART[c.id] ? `<img src="art/${c.id}.jpg?v=${ART_VERSION}" alt="" style="object-position:${ART[c.id].pos}">`
                                      : `<span class="glyph">${c.glyph}</span>`}<span class="fc-place">${c.place}</span></div>
     <p class="fc-type">${label}</p>
     <div class="fc-body">${body}</div>

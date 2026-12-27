@@ -306,7 +306,7 @@ blockquote cite{display:block;margin-top:5px;font-style:normal;font-size:11.5px;
   <div class="masthead-row">
     <div class="brand">
       <h1><span class="mark">†</span>The Eusebius Project</h1>
-      <p class="tagline">A church history collection — twenty hinge moments, Pentecost to Vatican II. Two foil cards hide in every deal.</p>
+      <p class="tagline">A church history collection — twenty-one hinge moments, Pentecost to Vatican II. Two foil cards hide in every deal.</p>
     </div>
     <div class="mast-right">
       <div class="progress">
@@ -337,7 +337,7 @@ blockquote cite{display:block;margin-top:5px;font-style:normal;font-size:11.5px;
 </main>
 
 <footer class="site wrap">
-  <span>Set I · 20 cards · drafted with a concordance and affection</span>
+  <span>Set I · 21 cards · drafted with a concordance and affection</span>
   <span>Click a card to open it · click it again to flip · <kbd>←</kbd><kbd>→</kbd> to browse</span>
   <details>
     <summary>Art credits</summary>
@@ -352,6 +352,7 @@ blockquote cite{display:block;margin-top:5px;font-style:normal;font-size:11.5px;
       <li><b>Tyndale’s New Testament</b> — “William Tyndale,” engraving — public domain</li>
       <li><b>Wesley’s Aldersgate</b> — “John Wesley,” oil portrait — public domain</li>
       <li><b>William Carey</b> — after Robert Home, engraved by John Cochran, <i>The Rev. W. Carey and his Brahmin Pundit</i> (National Library of Wales) — public domain</li>
+      <li><b>Lady Jane Grey</b> — Paul Delaroche, <i>The Execution of Lady Jane Grey</i> (1833), cropped to Jane at the block, National Gallery, London — public domain</li>
       <li><b>Origen of Alexandria</b> — “Churchmen: twenty portraits of religious thinkers,” engraving by J.W. Cook (1825), panel cropped, Wellcome Collection — CC BY 4.0</li>
       <li><b>Maximus the Confessor</b> — “Maximus Confessor,” icon — public domain</li>
       <li><b>Pentecost</b> — Cesare Nebbia, <i>The Descent of the Holy Spirit</i> (The Metropolitan Museum of Art) — CC0</li>
@@ -529,6 +530,14 @@ const DECK = [
     quote:{text:'Lord, open the King of England\u2019s eyes!', attr:'William Tyndale, at the stake (traditional)'}
   },
   {
+    id:'jane', name:'Lady Jane Grey', glyph:'J', dateChip:'c. 1537\u20131554', sortYear:1553,
+    era:'reformation', rarity:'mythic', type:'Historic Figure \u2014 The Nine Days\u2019 Queen', place:'Tower of London',
+    blurb:'A sixteen-year-old scholar reigns nine days, then pays with her head.',
+    chronicle:'When Edward VI dies naming his Protestant cousin heir, sixteen-year-old Jane is proclaimed queen \u2014 for nine days, until Mary rides into London with the country behind her. Convicted of treason, Jane reads Greek in her Tower cell; after her father joins a rising against Mary, she is sent to the block. Blindfolded, she kneels and reaches out for it: \u201cWhat shall I do? Where is it?\u201d',
+    legacy:'Protestant England never forgot its nine-days queen \u2014 Foxe\u2019s Book of Martyrs made her the Reformation\u2019s youngest martyr, and Delaroche\u2019s painting of the blindfolded girl made her unforgettable to everyone else.',
+    quote:{text:'Lord, into thy hands I commend my spirit.', attr:'Lady Jane Grey, her last words (traditional)'}
+  },
+  {
     id:'aldersgate', name:'Wesley\u2019s Aldersgate', glyph:'1738', dateChip:'1738', sortYear:1738,
     era:'reformation', rarity:'rare', type:'Historic Event — A Heart Strangely Warmed', place:'London',
     blurb:'A heart “strangely warmed” sets Methodism alight.',
@@ -608,7 +617,8 @@ const ART = {
   azusa:     {pos:'50% 20%'},
   vatican2:  {pos:'50% 45%'},
   origen:    {pos:'50% 22%'},
-  maximus:   {pos:'50% 25%'}
+  maximus:   {pos:'50% 25%'},
+  jane:      {pos:'50% 40%'}
 };
 
 /* foil: two random cards shimmer each visit */

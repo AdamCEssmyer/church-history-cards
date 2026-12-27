@@ -87,5 +87,10 @@
   "maximus": {
     "src": "File:Maximus_Confessor.jpg",
     "license": "Public domain"
+  },
+  "jane": {
+    "src": "File:The_Execution_of_Lady_Jane_Grey_by_Paul_Delaroche.jpg",
+    "license": "Public domain (Paul Delaroche, 1833; National Gallery, London)",
+    "note": "cropped to Jane at the block"
   }
 }

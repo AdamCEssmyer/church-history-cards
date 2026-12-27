@@ -78,5 +78,14 @@
     "src": "File:Second_Vatican_Council_by_Lothar_Wolleh_(005).jpg",
     "license": "CC BY-SA 3.0",
     "artist": "Lothar Wolleh"
+  },
+  "origen": {
+    "src": "File:Churchmen; twenty portraits of religious thinkers. Engraving Wellcome V0006814.jpg",
+    "license": "CC BY 4.0 (Wellcome Collection, J.W. Cook, 1825)",
+    "note": "panel cropped from the engraving plate"
+  },
+  "maximus": {
+    "src": "File:Maximus_Confessor.jpg",
+    "license": "Public domain"
   }
 }

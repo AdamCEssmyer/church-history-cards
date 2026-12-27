@@ -258,10 +258,45 @@ blockquote cite{display:block;margin-top:5px;font-style:normal;font-size:11.5px;
   .nav-btn{order:2}
   .modal{overflow:auto}
 }
+/* ---------- foil ---------- */
+.foil .mini-art::before,
+.scene.foil .fc-art::before{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(115deg,
+    transparent 22%,
+    oklch(0.75 0.18 350/.22) 38%,
+    oklch(0.80 0.15 160/.24) 52%,
+    oklch(0.70 0.16 280/.20) 66%,
+    transparent 80%);
+  background-size:300% 300%;
+  animation:foilsheen 7s ease-in-out infinite;
+}
+@keyframes foilsheen{
+  0%,100%{background-position:0% 0%}
+  50%{background-position:100% 100%}
+}
+.mini-art .date-chip,.mini-art .gem,.mini-art .owned-mark,.fc-place{z-index:3}
+.foil-badge{
+  position:absolute;bottom:7px;left:7px;z-index:3;
+  font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  padding:2px 8px;border-radius:99px;background:oklch(0.25 0.04 60);
+  color:#e9c469;box-shadow:0 0 0 1px oklch(0.62 0.11 80/.75);
+}
+.fc-foil{
+  font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  padding:3px 9px;border-radius:99px;background:oklch(0.25 0.04 60);color:#e9c469;
+  box-shadow:0 0 0 1px oklch(0.62 0.11 80/.75);white-space:nowrap;
+}
+.scene.foil .face{
+  border-color:oklch(0.62 0.11 80);
+  box-shadow:0 26px 60px oklch(0 0 0/.55), inset 0 0 0 3px oklch(0.75 0.12 90/.6);
+}
+
 @media (prefers-reduced-motion: reduce){
   .flip-inner{transition:none}
   .mini,.btn-gold,.nav-btn{transition:none}
   .mini:hover,.btn-gold:hover,.nav-btn:hover{transform:none}
+  .foil .mini-art::before,.scene.foil .fc-art::before{animation:none}
 }
 </style>
 </head>
@@ -271,7 +306,7 @@ blockquote cite{display:block;margin-top:5px;font-style:normal;font-size:11.5px;
   <div class="masthead-row">
     <div class="brand">
       <h1><span class="mark">†</span>The Eusebius Project</h1>
-      <p class="tagline">A church history collection — eighteen hinge moments, Pentecost to Vatican II.</p>
+      <p class="tagline">A church history collection — twenty hinge moments, Pentecost to Vatican II. Two foil cards hide in every deal.</p>
     </div>
     <div class="mast-right">
       <div class="progress">
@@ -302,7 +337,7 @@ blockquote cite{display:block;margin-top:5px;font-style:normal;font-size:11.5px;
 </main>
 
 <footer class="site wrap">
-  <span>Set I · 18 cards · drafted with a concordance and affection</span>
+  <span>Set I · 20 cards · drafted with a concordance and affection</span>
   <span>Click a card to open it · click it again to flip · <kbd>←</kbd><kbd>→</kbd> to browse</span>
   <details>
     <summary>Art credits</summary>
@@ -317,6 +352,8 @@ blockquote cite{display:block;margin-top:5px;font-style:normal;font-size:11.5px;
       <li><b>Tyndale’s New Testament</b> — “William Tyndale,” engraving — public domain</li>
       <li><b>Wesley’s Aldersgate</b> — “John Wesley,” oil portrait — public domain</li>
       <li><b>William Carey</b> — after Robert Home, engraved by John Cochran, <i>The Rev. W. Carey and his Brahmin Pundit</i> (National Library of Wales) — public domain</li>
+      <li><b>Origen of Alexandria</b> — “Churchmen: twenty portraits of religious thinkers,” engraving by J.W. Cook (1825), panel cropped, Wellcome Collection — CC BY 4.0</li>
+      <li><b>Maximus the Confessor</b> — “Maximus Confessor,” icon — public domain</li>
       <li><b>Pentecost</b> — Cesare Nebbia, <i>The Descent of the Holy Spirit</i> (The Metropolitan Museum of Art) — CC0</li>
       <li><b>The Edict of Milan</b> — Giulio Romano, <i>The Battle of the Milvian Bridge</i>, fresco — public domain</li>
       <li><b>The Council of Nicaea</b> — <i>The First Ecumenical Council</i>, icon — public domain</li>
@@ -380,6 +417,14 @@ const DECK = [
     quote:{text:'I am a Christian.', attr:'Perpetua, before the procurator'}
   },
   {
+    id:'origen', name:'Origen of Alexandria', glyph:'O', dateChip:'c. 184–253', sortYear:215,
+    era:'early', rarity:'rare', type:'Historic Figure — Scholar & Catechist', place:'Alexandria · Caesarea',
+    blurb:'Alexandria\u2019s teenage professor becomes the church\u2019s first systematic mind.',
+    chronicle:'A prodigy who takes over Alexandria\u2019s catechetical school at eighteen, Origen writes with impossible abundance — commentaries, the Hexapla (the Old Testament in six parallel versions), and On First Principles, the church\u2019s first attempt at a systematic theology. He dies at sixty-nine, after torture in the Decian persecution.',
+    legacy:'The church\u2019s first great scholar — and its first great cautionary tale: later councils condemn some of his speculations, yet nearly every theologian after him borrows his tools.',
+    quote:{text:'The liberty of the will was so implanted in the rational nature by God that it is impossible to destroy.', attr:'On First Principles III (paraphrase)'}
+  },
+  {
     id:'milan', name:'The Edict of Milan', glyph:'313', dateChip:'AD 313', sortYear:313,
     era:'early', rarity:'rare', type:'Historic Event — Imperial Decree', place:'Milan',
     blurb:'Rome stops hunting the church — and everything changes.',
@@ -426,6 +471,14 @@ const DECK = [
     chronicle:'A short, practical constitution for communal life: hours of prayer woven through ordinary work, moderation in all things, a twelve-step ladder of humility, and an abbot who must listen to the youngest monk. Ora et labora — pray and work.',
     legacy:'For the next millennium, Western Europe runs on Benedictine schedules, and the monasteries keep the books — and the farming, brewing, and hospitals — alive.',
     quote:{text:'Listen, my son, and incline the ear of your heart.', attr:'Rule of St. Benedict, Prologue'}
+  },
+  {
+    id:'maximus', name:'Maximus the Confessor', glyph:'M', dateChip:'c. 580–662', sortYear:649,
+    era:'medieval', rarity:'rare', type:'Historic Figure — Theologian & Confessor', place:'Constantinople · Africa · Rome',
+    blurb:'An imperial secretary turns monk — and out-argues an empire.',
+    chronicle:'A high court official who walks away from the palace for a monastery, Maximus becomes Byzantium\u2019s sharpest theological mind. He defends the two wills of Christ — human and divine — against an empire that wants one, and refuses to sign even when dragged, aged and ailing, to trial. His tongue and right hand are cut off; he dies in exile in 662.',
+    legacy:'The Christology the whole church still confesses — two wills, \u201cwithout division, without confusion\u201d — is largely this man\u2019s work. \u201cConfessor\u201d is the honorific for one mutilated for the faith but not killed outright.',
+    quote:{text:'In one and the same Christ our God are two natural wills, without division, without confusion.', attr:'the confession Maximus sealed (Sixth Council)'}
   },
   {
     id:'schism', name:'The Great Schism', glyph:'1054', dateChip:'1054', sortYear:1054,
@@ -553,13 +606,22 @@ const ART = {
   gutenberg: {pos:'50% 40%'},
   theses:    {pos:'50% 45%'},
   azusa:     {pos:'50% 20%'},
-  vatican2:  {pos:'50% 45%'}
+  vatican2:  {pos:'50% 45%'},
+  origen:    {pos:'50% 22%'},
+  maximus:   {pos:'50% 25%'}
 };
+
+/* foil: two random cards shimmer each visit */
+const FOILS = new Set();
+(function pickFoils(){
+  const ids = DECK.map(c => c.id);
+  while (FOILS.size < 2) FOILS.add(ids[Math.floor(Math.random() * ids.length)]);
+})();
 
 /* ---------- grid ---------- */
 function miniCard(c) {
   return `
-  <article class="mini era-${c.era} ${c.rarity} ${discovered.has(c.id) ? 'owned' : ''}" data-id="${c.id}"
+  <article class="mini era-${c.era} ${c.rarity} ${discovered.has(c.id) ? 'owned' : ''}${FOILS.has(c.id) ? ' foil' : ''}" data-id="${c.id}"
            tabindex="0" role="button" aria-label="${c.name}">
     <div class="mini-art">
       ${ART[c.id] ? `<img src="art/${c.id}.jpg" alt="" style="object-position:${ART[c.id].pos}">`
@@ -567,6 +629,7 @@ function miniCard(c) {
       <span class="date-chip">${c.dateChip}</span>
       <span class="gem ${c.rarity}" title="${RARITIES[c.rarity].label}"></span>
       ${discovered.has(c.id) ? '<span class="owned-mark" title="In your collection">†</span>' : ''}
+      ${FOILS.has(c.id) ? '<span class="foil-badge" title="Foil edition">Foil</span>' : ''}
     </div>
     <h3 class="mini-name">${c.name}</h3>
     <p class="mini-type">${c.type}</p>
@@ -626,7 +689,7 @@ function faceCard(c, back) {
       (c.quote ? `<blockquote>${c.quote.text}<cite>— ${c.quote.attr}</cite></blockquote>` : '')
     : `<h4>Chronicle</h4><p>${c.chronicle}</p>`;
   return `
-    <div class="fc-head"><h2>${c.name}</h2><span class="fc-date">${c.dateChip}</span></div>
+    <div class="fc-head"><h2>${c.name}</h2>${FOILS.has(c.id) ? '<span class="fc-foil">Foil</span>' : ''}<span class="fc-date">${c.dateChip}</span></div>
     <div class="fc-art">${ART[c.id] ? `<img src="art/${c.id}.jpg" alt="" style="object-position:${ART[c.id].pos}">`
                                      : `<span class="glyph">${c.glyph}</span>`}<span class="fc-place">${c.place}</span></div>
     <p class="fc-type">${label}</p>
@@ -642,7 +705,7 @@ function openModal(id) {
   if (!c) return;
   currentId = id; flipped = false;
   inner.classList.remove('flipped');
-  scene.className = 'scene era-' + c.era + ' rarity-' + c.rarity;
+  scene.className = 'scene era-' + c.era + ' rarity-' + c.rarity + (FOILS.has(id) ? ' foil' : '');
   $('#face-front').innerHTML = faceCard(c, false);
   $('#face-back').innerHTML  = faceCard(c, true);
   modal.hidden = false;
